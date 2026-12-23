@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STL L/C Master Portal</title>
+<meta name="claude:search" content="An L/C (letter of credit) management portal for import orders with 11 menus, add and edit forms, and a control panel where an admin sets which roles can view, add or edit each menu. Looks like a trade-finance ERP or import tracker with role-based access.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--ink:#1a2230;--mute:#667085;--line:#e4e7ec;--acc:#0b5fff;--ok:#067647;--okbg:#dcfae6;--warn:#b54708;--warnbg:#fef0c7;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--card:#171e28;--ink:#e8ecf2;--mute:#98a2b3;--line:#2a3441;--acc:#6ea0ff;--ok:#6ce9a6;--okbg:#0b3a27;--warn:#fec84b;--warnbg:#4a3208;--bad:#f97066}}
+:root[data-theme="dark"]{--bg:#0f141b;--card:#171e28;--ink:#e8ecf2;--mute:#98a2b3;--line:#2a3441;--acc:#6ea0ff;--ok:#6ce9a6;--okbg:#0b3a27;--warn:#fec84b;--warnbg:#4a3208;--bad:#f97066}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 16px 6px;max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{margin:0;font-size:20px}.me{font-size:12px;color:var(--mute)}
+nav{max-width:1200px;margin:auto;padding:4px 16px;display:flex;gap:6px;overflow-x:auto}
+nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1200px;margin:auto;padding:10px 16px 40px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 13px;font:inherit;cursor:pointer}
+button.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}button.s{padding:4px 10px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.card b{display:block;font-size:22px}.card span{color:var(--mute);font-size:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+input,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;min-width:0}
+.tools input{flex:1 1 200px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{color:var(--mute);white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}
+.msg{background:var(--warnbg);color:var(--warn);padding:10px 12px;border-radius:10px;margin:8px 0;font-size:13px}
+.deny{padding:40px 10px;text-align:center;color:var(--mute)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:620px;width:calc(100% - 24px);padding:18px}dialog::backdrop{background:rgba(0,0,0,.5)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+.full{grid-column:1/-1}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+td label{flex-direction:row;align-items:center;gap:4px;color:var(--ink)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.card h4{margin:0 0 10px;font-size:14px}
+.hb{display:grid;grid-template-columns:minmax(80px,1.2fr) 2fr auto;gap:8px;align-items:center;margin:7px 0;font-size:12px}.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{background:var(--bg);border-radius:6px;height:12px;overflow:hidden}.bt div{height:100%;border-radius:6px}
+.dn{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.lg div{font-size:12px;margin:4px 0}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.cl{display:flex;align-items:flex-end;gap:8px;height:150px}.cc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;gap:3px}.cc div{width:100%;border-radius:5px 5px 0 0}
+.mu{color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>🏦 L/C Master Portal</h1><span class="me" id="me">Loading…</span></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<dialog id="dlg"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const SEED=[{"bu":125,"req":120000038944,"erp":"04137-2026","item":"INSULATION PAPER/PRESS BOARD SHEET","subj":"Re: Import of Insulation Paper & Press Board from Corrub","supplier":"CORRUB INDUSTRIES","qty":"14150PCS","amount":26290,"status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326010227","open":"2026-08-19","cover":"SICL/BNI/MC-0784/08/2026","etd":"2026-09-25","eta":"2026-09-28","port":"Benapole"},{"bu":125,"req":120000041927,"erp":"04189-2026","item":"PRD 8 PSI MAKE:VIAT INSTRUMENT/PERMAWOOD","subj":"Re: Import of Insulation Paper & Press Board from Corrub","supplier":"CORRUB INDUSTRIES","qty":"10000PCS","amount":18800,"status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326010240","open":"2026-08-30","cover":"SICL/BNI/MC-0808/08/2026","etd":"2026-10-01","eta":"2026-10-03","port":"Benapole"},{"bu":125,"req":120000042208,"erp":"04432-2026","item":"Brand New Sheet Profile Machine with Standard Accessories\nBrand New Spot Welding Machine with Standard Accessories","subj":"RE: Request for sales manager contact details for trailer spare parts and (Semi-Trailer Flatbed ) 40 feet 3 axle/Request to forward for CSCO sir approval","supplier":"HONG KONG TECH YUN INDUSTRIAL LIMITED","qty":"2 Set","amount":172153,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020167","open":"2026-09-22","cover":"SICL/BNI/MC-0931/08/2026","port":"CTG"},{"bu":125,"req":120000041964,"erp":"04422-2026","item":"BRAND NEW SEAM WLDING MACHINE WITH STANDARD ACCESSORIES","subj":"RE: Request for opening 360 days UPAS LC against USD 36,350.00 || Sylvan Technologies Limited","supplier":"JASWINDER MACHINE TOOLS PVT LTD","qty":"1 Set","amount":36350,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020143","open":"2026-08-20","cover":"SICL/BNI/MC-0704/08/2026","port":"CTG"},{"bu":125,"req":120000038884,"erp":"04167-2026","item":"Nut-Bolt (August)","subj":"RE: NUT WITH BOLT  PI NO. ES-STL-26A3","supplier":"JIASHAN EAST-SUN IMP.&EXP. CO.,LTD","qty":"26MT","amount":34940,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020142","open":"2026-08-20","cover":"SICL/BNI/MC-0705/08/2026","etd":"2026-09-18","eta":"2026-10-13","port":"CTG"},{"bu":125,"req":120000038984,"erp":"04169-2026","item":"Transformer Bushing","subj":"RE: Need quotation for Bushing/Dalian","supplier":"Top Insulators (Dalian) Co,Ltd","qty":"15000PCS","amount":21200,"status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326010229","open":"2026-08-20","cover":"SICL/BNI/MC-0783/08/2026","etd":"2026-10-15","eta":"2026-10-30","port":"CTG"},{"bu":125,"req":120000042221,"erp":"04430-2026","item":"Spare parts for punching machine","subj":"RE: Additional Requirement for Iron Worker Machine","supplier":"INNTAA LTD.","qty":"232PCS","amount":22700,"status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326010235","open":"2026-08-25","cover":"SICL/BNI/MC-0667/08/2026","etd":"2026-10-15","eta":"2026-10-25","port":"CTG"},{"bu":125,"req":120000042141,"erp":"04415-2026","item":"Prime Grain Oriented Electrical Steel Sheet (CRGO)","subj":"Shipment schedule for 200MT POSCO CRGO","supplier":"Posco International Corporation","qty":"200MT","amount":379000,"status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326020083","open":"2026-09-02","cover":"SICL/BNI/MC-0862/08/2026","etd":"2026-10-04","eta":"2026-10-25","port":"CTG"},{"bu":125,"req":120000042207,"erp":"04431-2026","item":"GALVANIZED PURLIN STEEL COIL REGULAR SPANGLE","subj":"RE: RE: RE: RE: Re:700 MT Purlin and 150 MT Deck - GI Coils","supplier":"DOYEN GLOBAL METAL CO. , LIMITED","qty":"700MT","amount":482300,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020160","open":"2026-09-08","cover":"SICL/BNI/MC-0924/08/2026","etd":"2026-10-15","eta":"2026-10-30","port":"CTG"},{"bu":125,"item":"On load Tap-Changer","supplier":"MR-Reinhausan GmbH","qty":"1LOT","amount":"56417 (Eur)","status":"Transmit","bank":"Trust Bank PLC","lc":"235926020224","open":"2026-11-25","cover":"SICL/BNI/MC-0956/08/2026","port":"CTG"},{"bu":125,"req":120000042216,"erp":"04440-2026","item":"Prime Quality Flat Rolled (Color sheet)","supplier":"Tata Steel Colors Private Limited","qty":"200MT","amount":275000,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020162","open":"2026-09-09","cover":"SICL/BNI/MC-0954/08/2026","etd":"2026-10-12","eta":"2026-10-16","port":"Benapole"},{"bu":125,"req":120000042214,"erp":"04439-2026","item":"Prepainted Hot Dip 55% Al-Zn Coated Alloyed Steel (Color Sheet)","subj":"RE: SYSCO COLOR SHEET || August 2026","supplier":"Harpro Resources Limited","qty":"310MT","amount":412300,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020161","open":"2026-09-08","cover":"SICL/BNI/MC-0955/08/2026","etd":"2026-10-09","eta":"2026-10-27","port":"CTG"},{"bu":125,"req":120000042792,"erp":"04896-2026","item":"Off-circuit tap-changer CAPT","supplier":"MR-Reinhausen Italia S.r.l","amount":"32.530,40","status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326010295","open":"2026-10-28","cover":"EIPLC/GUL/MC-2081/09/2026","port":"CTG"},{"bu":125,"req":120000042217,"erp":"04445-2026","item":"Transformer OIL","subj":"RE: SYLVAN TECHNOLOGIES LIMITED - EXP/PRO/360","supplier":"Savita OIL Technologies Ltd","qty":"96KL","amount":125760,"status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326020092","open":"2026-09-20","cover":"EICL/GUL/MC-2165/09/2026","port":"CTG"},{"bu":125,"req":120000042218,"erp":"04446-2026","rfq":"Q2602B08100IABBTNEY","item":"HR & CR SHEET COIL","subj":"RE: RE: Re: RE: RE: MS Sheet and CR Sheet inquiry from Doyen Global","supplier":"DOYEN GLOBAL METAL CO. , LIMITED","qty":"224MT","amount":132600,"status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326020093","open":"2026-09-22","cover":"EICL/GUL/MC-2234/09/2026","port":"CTG"},{"bu":125,"req":120000042793,"erp":"04897-2026","item":"HRC","subj":"Re: Re: RE: HR coil order from Doyen Global","supplier":"DOYEN GLOBAL METAL CO. , LIMITED","qty":"1310MT","amount":753250,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020170","open":"2026-09-27","cover":"EIPLC/GUL/MC-2336/09/2026","etd":"2026-12-02","eta":"2026-11-20","port":"CTG"},{"bu":125,"req":120000042794,"erp":"04895-2026","item":"Dry type transformer","subj":"RE:   Technical Specification Sheet‑4 sets Dry‑type Transformer","supplier":"JIANGSU KELIYUAN ELECTRICAL TECHNOLOGY CO., LTD.","qty":"76PCS","amount":46100,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020171","open":"2026-09-27","cover":"EIPLC/GUL/MC-2325/09/2026","etd":"2026-12-15","eta":"2026-12-05","port":"CTG"},{"bu":125,"req":120000042795,"erp":"04994-2026","item":"Welding Materials","subj":"RE: RE: Request for Supply of SJ501 Welding Flux as per Required Specification (10-60 Mesh)","supplier":"TOKO TECHNOLOGY (WUXI) CO., LTD.","qty":"26MT","amount":24100,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926010277","open":"2026-09-30","cover":"EIPLC/GUL/MC-2355/09/2026","etd":"2026-12-26","port":"CTG"},{"bu":125,"req":120000042686,"erp":"04791-2026","item":"Transformer OIL","supplier":"Savita OIL Technologies Ltd","qty":"96KL","amount":125760,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020180","open":"2026-10-15","cover":"EIPLC/GUL/MC-2525/10/2026","etd":"2026-11-01","eta":"2026-11-25","port":"CTG"},{"bu":125,"req":120000042796,"erp":"04995-2026","item":"HRP 16-25MM Q355B","subj":"RE: SO---IT4L339----PI---BGD26133--- October HRP Demand – Sylvan Technologies Limited (STL)","supplier":"BAOSTEEL SINGAPORE PTE LTD","qty":"400MT","amount":244000,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020194","open":"2026-10-27","cover":"EIPLC/GUL/MC-2860/10/2026","etd":"2026-12-01","eta":"2026-12-16","port":"CTG"},{"bu":125,"req":120000042797,"erp":"04975-2026","item":"GALVANIZED PURLIN STEEL COIL","subj":"RE: RE: GP Coil grade 50/GSM275 -300MT Inquiry","supplier":"DOYEN GLOBAL METAL CO., LIMITED","qty":"300MT","amount":201000,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020192","open":"2026-10-27","cover":"EIPLC/GUL/MC-2862/10/2026","etd":"2026-12-02","eta":"2026-12-20","port":"CTG"},{"bu":125,"req":120000042798,"erp":"04996-2026","item":"INSULATED PRESS BOARD &  INSULATION PAPER & DENSIFIED WOOD BOARD","subj":"RE: Request for price quotation submission through RFQ system for Insulation Paper, Press Board, Parmawood","supplier":"XUCHANG CHENGRUI INSULATION MATERIAL CO„ LTD","qty":"26MT","amount":42615,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020193","open":"2026-10-27","cover":"EIPLC/GUL/MC-2861/10/2026","etd":"2026-12-25","port":"CTG"},{"bu":125,"req":120000042799,"erp":"04997-2026","item":"HOT ROLLED STEEL SHEET & COLD ROLLED","supplier":"DOYEN HOLDING CO.,LIMITED","qty":"442MT","amount":260360,"status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326020107","open":"2026-11-05","cover":"EIPLC/GUL/MC-2859/10/2026","etd":"2026-12-25","eta":"2026-12-18","port":"CTG"},{"bu":125,"req":"Supplier Entry","item":"SOLAR PHOTOVOLTAIC MODULES","supplier":"Chint","qty":"1 Lot","amount":210870.13,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020212","open":"2026-11-17","cover":"EIPLC/GUL/MC-3311/11/2026","port":"CTG"},{"bu":125,"req":120000042800,"erp":"04998-2026","item":"PRIME QUALITY FLAT ROLLED PRODUCTS OF OTHER ALLOY, STEEL PLATED","supplier":"Tata Steel Colors Private Limited","qty":"200MT","amount":275000,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020209","open":"2026-11-16","cover":"EIPLC/GUL/MC-3152/11/2026","etd":"2026-12-12","eta":"2026-12-16","port":"Benapole"},{"bu":125,"req":120000042801,"erp":"04999-2026","item":"PRD-8PSI","supplier":"CORRUB INDUSTRIES","qty":"10000PCS","amount":18000,"status":"Transmit","bank":"Social Islami Bank Ltd","lc":"120126010482","open":"2026-11-17","cover":"EIPL/GUL/MC-3162/11/2026","etd":"2026-01-10","port":"Benapole"},{"bu":125,"req":120000042802,"erp":"05000-2026","item":"STAINLESS STEEL COIL","subj":"SS Coil grade 304 -74MT Inquiry","supplier":"KEAI RESOURCES CO.. LIMITED","qty":"74MT","amount":166500,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020204","open":"2026-11-11","cover":"EIPLC/GUL/MC-3153/11/2026","etd":"2026-12-20","port":"CTG"},{"bu":125,"req":120000042803,"erp":"05001-2026","item":"GRAIN-COLD PRIME ECECTRICAL STEEL SHEET IN COIL","supplier":"DOYEN HOLDING CO.,LIMITED","qty":"50MT","amount":71150,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020213","open":"2026-11-17","cover":"EIPLC/GUL/MC-3155/11/2026","etd":"2026-12-20","port":"CTG"},{"bu":125,"req":120000042804,"erp":"05002-2026","item":"CRGO 23PHD080 , Laser Grade Coil Size: 900-1020mm","supplier":"JS Steel Korea","qty":"220MT","amount":462000,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020211","open":"2026-11-17","cover":"EIPLC/GUL/MC-3157/11/2026","etd":"2026-12-20","port":"CTG"},{"bu":125,"req":120000042805,"erp":"05003-2026","item":"Transformer bushing","subj":"Need price quotation for bushing","supplier":"Top Insulators (Dalian) Co.,Ltd.","qty":"7117PCS","amount":16911.74,"status":"Transmit","bank":"Social Islami Bank Ltd","lc":"120126010484","open":"2026-11-17","cover":"EIPLC/GUL/MC-3160/11/2026","etd":"2027-01-10","port":"CTG"},{"bu":125,"req":120000042806,"erp":"05004-2026","item":"Copper Foil ,Steel Straps,Flexible copper wire","subj":"October demand copper foil/steel strap/copper flexible lead for Sylvan Technologies Ltd","supplier":"Singapore Hua Yun Machinery Pte. Ltd","qty":"6500KG","amount":38100,"status":"Transmit","bank":"Social Islami Bank Ltd","lc":"120126010483","open":"2026-11-17","cover":"EIPLC/GUL/MC-3159/11/2026","etd":"2027-01-15","port":"CTG"},{"bu":125,"req":120000042807,"erp":"05005-2026","item":"Sysco color sheet 400MT","supplier":"Harpro Resources Limited","qty":"400MT","amount":548000,"status":"Transmit","bank":"Dutch Bangal Bank","lc":"168926021400","open":"2026-12-02","cover":"EIPLC/GUL/MC-3510/11/2026","etd":"2027-02-20","port":"CTG"},{"bu":125,"item":"Tap changer","supplier":"MR-Reinhausan GmbH","qty":"40PCS","amount":"Eur 27.919,40","status":"LC Processing","bank":"Modhumoti Bank PLC","etd":"2026-01-20","port":"CTG"},{"bu":125,"req":120000042808,"erp":"05006-2026","item":"Screw","supplier":"Harpro Resources Limited","qty":"2300000PCS","amount":74885,"status":"Transmit","bank":"Modhumoti Bank PLC","lc":"350326020120","open":"2026-11-30","cover":"EIPLC/GUL/MC-3495/11/2026","etd":"2027-03-01","eta":"2027-04-01","port":"CTG"},{"bu":125,"item":"HRP 16-60MM Q355B","supplier":"JINGYE INTERNATIONAL (SINGAPORE) COMPANY PTE. LTD","qty":"1250MT","amount":763001.83,"status":"Transmit","bank":"Trust Bank PLC","lc":"235926020188","open":"2026-10-19","cover":"EIPLC/GUL/MC-2669/10/2026","etd":"2026-12-20","port":"CTG"},{"bu":125,"item":"HRC 5-16MM Q355B","supplier":"JINGYE INTERNATIONAL (SINGAPORE) COMPANY PTE. LTD","qty":"1050MT","amount":582750,"status":"Transmit","bank":"Dutch Bangal Bank","lc":"168926021441","open":"2026-12-10","cover":"EIPLC/GUL/MC-3842/12/2026","etd":"2027-01-31","port":"CTG"},{"bu":125,"req":120000042810,"item":"Screw","supplier":"Harpro Resources Limited","qty":"40000PCS","amount":2208.4,"status":"CAD","bank":"Trust Bank PLC","lc":"235926160006","etd":"2027-12-30","port":"CTG"}];
+const MENUS=[['dash','Dashboard'],['reg','L/C Register'],['sup','Suppliers'],['bank','Banks'],['item','Items'],['rfq','RFQ No'],['ship','Shipments'],['port','Ports'],['cover','Cover Notes'],['rep','Reports'],['log','Audit Log'],['acc','Access Control']];
+const ROLES=['Admin','Manager','Officer','Viewer'];
+const F=[['supplier','Supplier'],['item','Item'],['qty','Qty'],['amount','Amount'],['bank','Bank'],['lc','L/C No'],['open','Opening Date','date'],['cover','Cover Note No'],['etd','ETD','date'],['eta','ETA','date'],['port','Port'],['status','Status'],['erp','ERP File'],['req','Req'],['rfq','RFQ Number'],['bu','BU'],['subj','Email Subject']];
+const LISTS={reg:['supplier','item','qty','amount','bank','lc','open','port','status'],item:['item','supplier','qty','amount','erp','req'],ship:['supplier','etd','eta','port','lc','status'],cover:['cover','lc','bank','open','supplier'],rfq:['rfq','supplier','item','req','erp','status']};
+const GROUP={sup:['supplier','Supplier'],bank:['bank','Bank'],port:['port','Port']};
+const full={v:1,a:1,e:1},vo={v:1},none={};
+const DEF={reg:{Manager:full,Officer:full,Viewer:vo}};
+function defCfg(){const p={};ROLES.slice(1).forEach(r=>{p[r]={};MENUS.forEach(([m])=>{p[r][m]=r=='Manager'?(m=='acc'?none:full):r=='Officer'?(['log','acc'].includes(m)?none:(['reg','ship','cover','rfq'].includes(m)?full:vo)):(m=='reg'?vo:none)})});return p}
+let db=null,user=null,LC={},CFG=defCfg(),ASSIGN={},ACC={},SES=null,LOG=[],ME={id:null,admin:false},role='Viewer',menu='dash',q='',names={},loaded=false,demo=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const can=(m,a)=>role=='Admin'||!!(CFG[role]?.[m]?.[a]);
+const fmtD=v=>v?new Date(v+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const fmtA=v=>v==null||v===''?'—':/^[\d.]+$/.test(v)?Number(v).toLocaleString('en-US'):v;
+const num=v=>/^[\d.]+$/.test(String(v??''))?Number(v):0;
+const recs=()=>Object.entries(LC).map(([id,d])=>({id,...d}));
+async function who(ids){const need=ids.filter(i=>i&&!names[i]);if(need.length&&user){try{const p=await user.profiles(need);need.forEach(i=>names[i]=p[i]?.name||'Someone')}catch(e){}}}
+function cellHtml(k,r){const v=r[k];if(['open','etd','eta'].includes(k))return fmtD(v);if(k=='amount')return esc(fmtA(v));if(k=='status')return`<span class="pill ${v=='Transmit'?'ok':''}">${esc(v||'—')}</span>`;return esc(v??'—')}
+function head(){const label=Object.fromEntries(F.map(f=>[f[0],f[1]]));return k=>label[k]}
+function render(){
+ if(!SES){loginView();return}
+ const vis=MENUS.filter(([m])=>m=='acc'?role=='Admin':can(m,'v'));
+ if(!vis.some(([m])=>m==menu))menu=vis[0]?.[0]||'dash';
+ $('me').innerHTML=esc((SES=='__owner'?'Page owner':(ACC[SES]?.name||SES))+' · '+(role=='None'?'Waiting for admin permission':role))+' <button class="s g" id="out">Sign out</button>';
+ $('nav').innerHTML=vis.map(([m,l])=>`<button class="${m==menu?'on':'g'}" data-m="${m}">${l}</button>`).join('');
+ const el=$('main');if(!vis.length){el.innerHTML='<div class="deny">Your account is registered. You will see menus once an admin gives you a role.</div>';return}
+ const R=recs();let h='';
+ if(!loaded&&!demo){el.innerHTML='<div class="deny">Loading…</div>';return}
+ if(menu=='dash'){h=dashHtml(R);if(0)
+  h=`<div class="cards">${[[R.length,'L/Cs'],[t.toLocaleString('en-US'),'Total amount (numeric only)'],[new Set(R.map(r=>r.supplier)).size,'Suppliers'],[R.filter(r=>r.status=='Transmit').length,'Transmitted']].map(([a,l])=>`<div class="card"><b>${a}</b><span>${l}</span></div>`).join('')}</div>`+tbl(['Bank','L/Cs','Amount'],grp(R,'bank').map(g=>[g[0],g[1],g[2].toLocaleString('en-US')]));
+  if(!R.length&&role=='Admin'&&db)h+=seedBtn()}
+ else if(LISTS[menu]){const cols=LISTS[menu],H=head();
+  const rs=R.filter(r=>!q||Object.values(r).join(' ').toLowerCase().includes(q.toLowerCase())).sort((a,b)=>(b.open||'').localeCompare(a.open||''));
+  h=`<div class="tools"><input id="q" placeholder="Search…" value="${esc(q)}">${can(menu,'a')?'<button id="add">+ Add L/C</button>':''}<button class="g" id="dlx">⬇ Excel</button></div>`+
+  tbl([...cols.map(H),...(can(menu,'e')?['']:[])],rs.map(r=>[...cols.map(k=>({h:cellHtml(k,r)})),...(can(menu,'e')?[{h:`<button class="s g" data-e="${r.id}">Edit</button>`}]:[])]),rs.length+' records');
+  if(!R.length&&role=='Admin'&&db)h+=seedBtn()}
+ else if(GROUP[menu]){const [k,lab]=GROUP[menu];
+  h=(can(menu,'a')?'<div class="tools"><button id="add">+ Add L/C</button></div>':'')+tbl([lab,'L/Cs','Amount',...(can(menu,'e')?['']:[])],grp(R,k).map(g=>[g[0],g[1],g[2].toLocaleString('en-US'),...(can(menu,'e')?[{h:`<button class="s g" data-r="${esc(g[0])}">Rename</button>`}]:[])]))}
+ else if(menu=='rep'){const m={};R.forEach(r=>{const k=(r.open||'No date').slice(0,7);(m[k]??=[0,0]);m[k][0]++;m[k][1]+=num(r.amount)});
+  h='<div class="tools"><button id="dlx">⬇ Download details report (.xlsx)</button></div><h3>By opening month</h3>'+tbl(['Month','L/Cs','Amount'],Object.entries(m).sort().map(([k,v])=>[k,v[0],v[1].toLocaleString('en-US')]))+'<h3>By status</h3>'+tbl(['Status','L/Cs','Amount'],grp(R,'status').map(g=>[g[0],g[1],g[2].toLocaleString('en-US')]))}
+ else if(menu=='log'){h=tbl(['When','Who','Action'],LOG.map(l=>[new Date(l.t).toLocaleString('en-GB'),l.u||'—',l.x]))}
+ else if(menu=='acc'){h=accHtml()}
+ el.innerHTML=h;
+}
+const PAL=['#4f8cff','#12b76a','#f79009','#a66cff','#ee46bc','#06aed4','#f04438','#84cc16'];
+const fmtK=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.round(n));
+function hbar(items,fmt){const mx=Math.max(1,...items.map(i=>i[1]));return items.map((i,k)=>`<div class="hb"><span title="${esc(i[0])}">${esc(i[0])}</span><div class="bt"><div style="width:${Math.max(2,i[1]/mx*100)}%;background:${PAL[k%PAL.length]}"></div></div><b>${fmt(i[1])}</b></div>`).join('')||'<p class="mu">No data</p>'}
+function donut(items){const tot=items.reduce((a,i)=>a+i[1],0)||1;let off=0;const C=2*Math.PI*40;
+ const arcs=items.map((i,k)=>{const len=i[1]/tot*C;const s=`<circle r="40" cx="60" cy="60" fill="none" stroke="${PAL[k%PAL.length]}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join('');
+ return `<div class="dn"><svg viewBox="0 0 120 120" width="130" height="130">${arcs}<text x="60" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${tot}</text><text x="60" y="72" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">L/Cs</text></svg><div class="lg">${items.map((i,k)=>`<div><i style="background:${PAL[k%PAL.length]}"></i>${esc(i[0])} <b>${i[1]}</b></div>`).join('')}</div></div>`}
+function cols(items){const mx=Math.max(1,...items.map(i=>i[1]));return `<div class="cl">${items.map(i=>`<div class="cc" title="${esc(i[0])}: ${Math.round(i[1]).toLocaleString('en-US')}"><b>${fmtK(i[1])}</b><div style="height:${Math.max(3,i[1]/mx*95)}px;background:var(--acc)"></div><span>${esc(i[0])} (${i[2]})</span></div>`).join('')}</div>`}
+function dashHtml(R){
+ const T=R.reduce((a,r)=>a+num(r.amount),0),tr=R.filter(r=>r.status=='Transmit').length,today=new Date().toISOString().slice(0,10);
+ const up=R.filter(r=>r.eta&&r.eta>=today).sort((a,b)=>a.eta.localeCompare(b.eta));
+ const K=[[R.length,'Total L/Cs'],[T.toLocaleString('en-US'),'Total amount'],[fmtK(R.length?T/R.length:0),'Average per L/C'],[new Set(R.map(r=>r.supplier)).size,'Suppliers'],[(R.length?Math.round(tr/R.length*100):0)+'%','Transmitted'],[up.length,'Upcoming ETAs'],[R.filter(r=>!r.eta).length,'No ETA yet']];
+ const by=k=>grp(R,k),mo={};
+ R.forEach(r=>{if(!r.open)return;const k=r.open.slice(0,7);(mo[k]??=[0,0]);mo[k][0]++;mo[k][1]+=num(r.amount)});
+ const months=Object.entries(mo).sort().map(([k,v])=>[new Date(k+'-01T00:00').toLocaleDateString('en-GB',{month:'short',year:'2-digit'}),v[1],v[0]]);
+ const sup=by('supplier').sort((a,b)=>b[2]-a[2]).slice(0,8).map(g=>[g[0],g[2]]);
+ const sch=up.length?up.slice(0,8):R.filter(r=>r.eta).sort((a,b)=>b.eta.localeCompare(a.eta)).slice(0,8);
+ const P=(t,b)=>`<div class="card"><h4>${t}</h4>${b}</div>`;
+ return `<div class="cards">${K.map(([a,l])=>`<div class="card"><b>${a}</b><span>${l}</span></div>`).join('')}</div><div class="g2">`+
+ P('Amount by bank',hbar(by('bank').sort((a,b)=>b[2]-a[2]).map(g=>[g[0],g[2]]),fmtK))+
+ P('L/Cs by status',donut(by('status').map(g=>[g[0],g[1]])))+
+ P('L/Cs by port',donut(by('port').map(g=>[g[0],g[1]])))+
+ P('Amount opened per month (L/Cs in brackets)',cols(months))+
+ P('Top suppliers by amount',hbar(sup,fmtK))+
+ P(up.length?'Next arrivals (ETA)':'Latest ETAs (all passed)',sch.map(r=>{const d=Math.round((new Date(r.eta+'T00:00')-new Date(today+'T00:00'))/864e5);return `<div class="hb"><span title="${esc(r.supplier)}">${esc(r.supplier)}</span><span class="mu">${fmtD(r.eta)} · ${esc(r.port||'')}</span><b>${d>=0?'in '+d+'d':-d+'d ago'}</b></div>`}).join('')||'<p class="mu">No ETA dates yet</p>')+
+ '</div><p class="mu">Charts add up numeric amounts only; entries like “56417 (Eur)” are left out.</p>'}
+async function exportXlsx(btn){const old=btn.textContent;
+ try{if(!window.XLSX)throw 'Excel library did not load.';const dl=await claude.use('downloads');if(!dl)throw 'Download is not available in this view.';
+  const R=recs().sort((a,b)=>(b.open||'').localeCompare(a.open||''));
+  const det=R.map((r,i)=>{const o={'#':i+1};F.forEach(([k,l,t])=>{let v=r[k];if(t=='date')v=v?fmtD(v):'';else if(k=='amount'&&/^[\d.]+$/.test(v??''))v=Number(v);o[l]=v??''});return o});
+  const wb=XLSX.utils.book_new(),add=(n,rows,w)=>{const s=XLSX.utils.json_to_sheet(rows);if(w)s['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,s,n)};
+  const T=R.reduce((a,r)=>a+num(r.amount),0);
+  add('Summary',[{Item:'Report date',Value:fmtD(new Date().toISOString().slice(0,10))},{Item:'Total L/Cs',Value:R.length},{Item:'Total amount (numeric entries)',Value:T},{Item:'Suppliers',Value:new Set(R.map(r=>r.supplier)).size},{Item:'Banks',Value:new Set(R.map(r=>r.bank)).size},{Item:'Transmitted',Value:R.filter(r=>r.status=='Transmit').length}],[32,18]);
+  add('LC Details',det,[4,24,40,10,14,14,16,14,14,13,13,10,12,14,10,12,6,50]);
+  const sm=(k,lab)=>grp(R,k).map(g=>({[lab]:g[0],'L/Cs':g[1],Amount:g[2]}));
+  add('By Bank',sm('bank','Bank'),[24,8,16]);add('By Supplier',sm('supplier','Supplier'),[30,8,16]);add('By Status',sm('status','Status'),[16,8,16]);add('By Port',sm('port','Port'),[16,8,16]);
+  const mo={};R.forEach(r=>{const k=r.open?r.open.slice(0,7):'No date';(mo[k]??=[0,0]);mo[k][0]++;mo[k][1]+=num(r.amount)});
+  add('By Month',Object.entries(mo).sort().map(([k,v])=>({Month:k,'L/Cs':v[0],Amount:v[1]})),[12,8,16]);
+  await dl.save({filename:'STL_LC_Report_'+new Date().toISOString().slice(0,10)+'.xlsx',data:XLSX.write(wb,{bookType:'xlsx',type:'array'})});
+  btn.textContent='Downloaded ✓'}
+ catch(x){btn.textContent=typeof x=='string'?x:(x&&x.message)||'Download failed'}
+ setTimeout(()=>btn.textContent=old,2500)}
+function tbl(hd,rows,note){return(note?`<p style="color:var(--mute);font-size:13px;margin:0 0 6px">${note}</p>`:'')+`<div class="wrap"><table><thead><tr>${hd.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(c=>`<td>${c&&c.h!=null?c.h:esc(c)}</td>`).join('')+'</tr>').join('')||`<tr><td colspan="${hd.length}">Nothing here yet.</td></tr>`}</tbody></table></div>`}
+function grp(R,k){const m={};R.forEach(r=>{const g=r[k]||'—';(m[g]??=[g,0,0]);m[g][1]++;m[g][2]+=num(r.amount)});return Object.values(m).sort((a,b)=>b[1]-a[1])}
+const seedBtn=()=>`<div class="msg">No records yet. <button id="seed">Import ${SEED.length} records from the spreadsheet</button></div>`;
+let accRole='Manager';
+function accHtml(){const P=CFG[accRole]||{};
+ return`<h3>Role permissions</h3><div class="tools"><select id="arole">${ROLES.slice(1).map(r=>`<option ${r==accRole?'selected':''}>${r}</option>`).join('')}</select></div>
+ <p class="msg">Admin always has full access. Owners and editors of this page are Admins.</p>
+ ${tbl(['Menu','View','Add','Edit'],MENUS.filter(([m])=>m!='acc').map(([m,l])=>[l,...['v','a','e'].map(a=>({h:`<label><input type="checkbox" data-p="${m}.${a}" ${P[m]?.[a]?'checked':''}></label>`}))]))}
+ <h3>Declaration (V = view, A = add, E = edit)</h3>${tbl(['Menu',...ROLES],MENUS.filter(([m])=>m!='acc').map(([m,l])=>[l,...ROLES.map(r=>['v','a','e'].filter(a=>r=='Admin'||CFG[r]?.[m]?.[a]).map(a=>a.toUpperCase()).join(' ')||'—')]))}
+ <h3>Users</h3><p class="msg">People register themselves on the sign-in screen. Until you give them a role they see nothing.</p><div class="tools"><input id="cn" placeholder="Full name"><input id="cu" placeholder="User name"><input id="cp" type="password" placeholder="Password (6+)"><select id="cr">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select><button id="cc">Create user</button></div><p id="cm" style="color:var(--bad);font-size:13px"></p>
+ ${tbl(['Name','User name','Role',''],Object.entries(ACC).map(([id,a])=>[a.name||'',id,{h:roleSel(id,a.role)},{h:`<button class="s g" data-u="${esc(id)}">Remove</button>`}]))}`}
+const roleSel=(id,cur)=>`<select data-a="${esc(id)}">${['None',...ROLES].map(r=>`<option ${r==cur?'selected':''}>${r}</option>`).join('')}</select>`;
+async function logAct(x){if(!db)return;try{await db.doc('log/'+Date.now()).set({t:new Date().toISOString(),u:SES=='__owner'?'owner':(SES||''),x})}catch(e){}}
+function editor(id){const r=id?LC[id]:{};const d=$('dlg');
+ d.innerHTML=`<b>${id?'Edit':'Add'} L/C</b><form id="f" style="margin-top:10px">${F.map(([k,l,t])=>`<label class="${k=='subj'||k=='item'?'full':''}">${l}<input name="${k}" type="${t||'text'}" value="${esc(r?.[k])}"></label>`).join('')}</form><div class="row"><button class="g" id="cx">Cancel</button><button id="sv">Save</button></div>`;
+ d.showModal();$('cx').onclick=()=>d.close();
+ $('sv').onclick=async()=>{const o={};new FormData($('f')).forEach((v,k)=>{if(String(v).trim())o[k]=String(v).trim()});
+  if(!o.supplier){$('sv').textContent='Supplier is required';return}
+  const nid=id||'lc'+Date.now();
+  if(!db){LC[nid]=o;d.close();render();return}
+  try{await db.doc('lc/'+nid).set(o);await logAct((id?'Edited ':'Added ')+(o.lc||o.supplier));d.close()}catch(e){$('sv').textContent='Not allowed — retry'}}}
+function renameDlg(k,old){const d=$('dlg');d.innerHTML=`<b>Rename “${esc(old)}”</b><p><input id="nv" value="${esc(old)}" style="width:100%"></p><div class="row"><button class="g" id="cx">Cancel</button><button id="sv">Rename in all records</button></div>`;d.showModal();$('cx').onclick=()=>d.close();
+ $('sv').onclick=async()=>{const v=$('nv').value.trim();if(!v||!db)return d.close();try{for(const r of recs().filter(r=>r[k]==old)){await db.doc('lc/'+r.id).update({[k]:v})}await logAct(`Renamed ${old} to ${v}`)}catch(e){}d.close()}}
+document.addEventListener('click',async e=>{const t=e.target;
+ if(t.dataset.m){menu=t.dataset.m;q='';render();if(menu=='log')who(LOG.map(l=>l.u)).then(render)}
+ else if(t.id=='add')editor(null);
+ else if(t.dataset.e)editor(t.dataset.e);
+ else if(t.dataset.r)renameDlg(GROUP[menu][0],t.dataset.r);
+ else if(t.id=='seed'){t.disabled=true;t.textContent='Importing…';try{for(let i=0;i<SEED.length;i++)await db.doc('lc/s'+String(i).padStart(3,'0')).set(SEED[i]);await logAct('Imported spreadsheet records')}catch(x){t.textContent='Import failed'}}
+ else if(t.dataset.u&&db){await db.doc('accounts/'+t.dataset.u).delete();await logAct('Removed user '+t.dataset.u)}
+ else if(t.id=='dlx'){exportXlsx(t)}
+ else if(t.id=='out'){SES=null;try{sessionStorage.removeItem('stl')}catch(e){}render()}
+ else if(t.id=='cc'&&db){const id=uid($('cu').value),pw=$('cp').value,nm=$('cn').value.trim(),m=$('cm');if(id.length<3||pw.length<6||!nm||ACC[id]){m.textContent='Needs a name, a unique user name (3+) and a password (6+).';return}const salt=crypto.randomUUID();const h=await hp(pw,salt);await db.doc('accounts/'+id).set({name:nm,salt,h,role:$('cr').value,t:new Date().toISOString()});await logAct('Created user '+id)}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;const p=e.target.selectionStart;render();const n=$('q');n.focus();n.setSelectionRange(p,p)}
+ if(e.target.id=='usr'&&user)user.search(e.target.value).then(ps=>{$('ures').innerHTML=ps.slice(0,6).map(p=>{names[p.id]=p.name||'Someone';return`<button class="g s" data-pick="${esc(p.id)}">+ Register ${esc(p.name||'Someone')}</button> `}).join('')})});
+document.addEventListener('change',async e=>{const t=e.target;if(!db)return;
+ if(t.id=='arole'){accRole=t.value;render()}
+ else if(t.dataset.p){const [m,a]=t.dataset.p.split('.');const c=structuredClone(CFG);c[accRole]??={};c[accRole][m]={...c[accRole][m],[a]:t.checked?1:0};await db.doc('config/main').set({perms:c});await logAct(`Changed ${accRole} access to ${m}`)}
+ else if(t.dataset.a){await db.doc('accounts/'+t.dataset.a).update({role:t.value});await logAct('Set '+t.dataset.a+' to '+t.value)}});
+async function hp(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:100000},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const uid=s=>s.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
+function calcRole(){role=SES=='__owner'?'Admin':(ACC[SES]?.role||'None');render()}
+function start(id,h){SES=id;try{sessionStorage.setItem('stl',JSON.stringify({u:id,h}))}catch(e){}calcRole();logAct('Signed in')}
+function loginView(){$('nav').innerHTML='';$('me').innerHTML='';if($('lg'))return;let mode='in';
+ $('main').innerHTML=`<div id="lg" class="card" style="max-width:380px;margin:30px auto"><h3 style="margin-top:0">L/C Master Portal</h3><div class="tools"><button class="s" id="tl">User login</button><button class="s g" id="ta">Admin login</button><button class="s g" id="tr">Register</button></div><div style="display:grid;gap:10px"><label id="ln" style="display:none">Full name<input id="ln1"></label><label>User name<input id="lu" autocomplete="username"></label><label>Password<input id="lp" type="password" autocomplete="current-password"></label></div><p class="msg" id="le" style="display:none"></p><div class="row"><button id="go">Sign in</button></div>${!db?'<p class="msg">Can’t connect to the portal data. Open this link inside the Claude app, signed in, and ask the owner to share it with you as a Contributor.</p>':''}</div>`;
+ const set=m=>{mode=m;$('ln').style.display=m=='reg'?'flex':'none';$('go').textContent=m=='reg'?'Create account':m=='admin'?'Admin sign in':'Sign in';$('tl').className=m=='in'?'s':'s g';$('ta').className=m=='admin'?'s':'s g';$('tr').className=m=='reg'?'s':'s g'};
+ $('tl').onclick=()=>set('in');$('ta').onclick=()=>set('admin');$('tr').onclick=()=>set('reg');$('lp').onkeydown=e=>{if(e.key=='Enter')$('go').click()};
+ if($('own'))$('own').onclick=()=>{SES='__owner';calcRole()};
+ $('go').onclick=async()=>{const g=$('go'),e=$('le');const err=m=>{e.style.display='block';e.textContent=m};e.style.display='none';
+  const id=uid($('lu').value),pw=$('lp').value;if(!db)return err('Can’t connect. Open this link in the Claude app while signed in.');
+  if(id.length<3||pw.length<6)return err('User name needs 3+ characters and password 6+.');
+  g.disabled=true;
+  try{if(mode!='reg'){const a=ACC[id];if(!a)throw 'Wrong user name or password.';const h=await hp(pw,a.salt);if(h!==a.h)throw 'Wrong user name or password.';if(mode=='admin'&&a.role!='Admin')throw 'This is not an admin account.';start(id,h)}
+  else{if(ACC[id]||(await db.doc('accounts/'+id).get()).exists)throw 'That user name is taken.';const nm=$('ln1').value.trim();if(!nm)throw 'Enter your full name.';const salt=crypto.randomUUID();const h=await hp(pw,salt);await db.doc('accounts/'+id).set({name:nm,salt,h,role:'None',t:new Date().toISOString()});start(id,h)}}
+  catch(x){err(typeof x=='string'?x:'Could not finish. Try again.');g.disabled=false}}}
+(async()=>{
+ render();
+ try{db=await claude.use('db');user=await claude.use('user')}catch(e){}
+ if(!db){demo=true;SEED.forEach((s,i)=>LC['s'+i]=s);role='Viewer';render();return}
+ if(user){try{ME.id=await user.id();ME.admin=(await user.isOwner())||(await user.canEdit())}catch(e){}}
+ const to=setTimeout(()=>{if(!loaded){loaded=true;render()}},10000);
+ db.collection('lc').onSnapshot(s=>{LC={};s.docs.forEach(d=>LC[d.id]=d.data());loaded=true;clearTimeout(to);render()});
+ db.doc('config/main').onSnapshot(s=>{if(s.exists&&s.data().perms)CFG=s.data().perms;calcRole()});
+ let tried=false;db.collection('accounts').onSnapshot(s=>{ACC={};s.docs.forEach(d=>ACC[d.id]=d.data());if(!tried){tried=true;try{const o=JSON.parse(sessionStorage.getItem('stl'));if(o&&ACC[o.u]?.h===o.h)SES=o.u}catch(e){}}calcRole()});
+ db.collection('log').onSnapshot(s=>{LOG=s.docs.map(d=>d.data()).sort((a,b)=>b.t.localeCompare(a.t)).slice(0,200);if(menu=='log'){who(LOG.map(l=>l.u)).then(render);render()}});
+})();
+</script>
+</body>
+</html>
